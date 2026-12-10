@@ -1,0 +1,62 @@
+[
+  {
+    "number": "INV-1001",
+    "customer": "Bluebird Bakery",
+    "issued_on": "2026-11-02",
+    "due_on": "2026-12-02",
+    "paid": true,
+    "items": [
+      {"description": "Logo redesign", "quantity": 1, "unit_price": 850.0},
+      {"description": "Menu board layout", "quantity": 2, "unit_price": 120.0}
+    ]
+  },
+  {
+    "number": "INV-1002",
+    "customer": "Harbor Lane Dental",
+    "issued_on": "2026-11-15",
+    "due_on": "2026-12-15",
+    "items": [
+      {"description": "Website maintenance (hours)", "quantity": 3, "unit_price": 99.0},
+      {"description": "Domain renewal", "quantity": 1, "unit_price": 15.15}
+    ]
+  },
+  {
+    "number": "INV-1003",
+    "customer": "Kestrel Design Studio",
+    "issued_on": "2026-12-01",
+    "due_on": "2026-12-31",
+    "items": [
+      {"description": "Illustration set", "quantity": 4, "unit_price": 275.0}
+    ]
+  },
+  {
+    "number": "INV-1004",
+    "customer": "Maple & Main Hardware",
+    "issued_on": "2026-12-05",
+    "due_on": "2027-01-04",
+    "items": [
+      {"description": "Product photos", "quantity": 25, "unit_price": 18.5},
+      {"description": "Photo retouching (hours)", "quantity": 2, "unit_price": 65.0}
+    ]
+  },
+  {
+    "number": "INV-1005",
+    "customer": "Orchard Valley Farm",
+    "issued_on": "2026-12-10",
+    "due_on": "2027-01-09",
+    "items": [
+      {"description": "Newsletter template", "quantity": 1, "unit_price": 420.0},
+      {"description": "Copywriting (hours)", "quantity": 5, "unit_price": 55.0}
+    ]
+  },
+  {
+    "number": "INV-1006",
+    "customer": "Tidewater Yoga",
+    "issued_on": "2026-12-12",
+    "due_on": "2027-01-11",
+    "items": [
+      {"description": "Class schedule poster", "quantity": 1, "unit_price": 180.0},
+      {"description": "Print-ready files", "quantity": 1, "unit_price": 45.0}
+    ]
+  }
+]
