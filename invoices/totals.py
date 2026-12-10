@@ -1,14 +1,20 @@
 """Amounts and payment status of an invoice."""
 
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 
 from invoices.models import Invoice
 
+CENT = Decimal("0.01")
+
 
 def invoice_total(invoice: Invoice) -> float:
-    """Sum of quantity x unit price over the line items, in dollars."""
-    total = sum(item.quantity * item.unit_price for item in invoice.items)
-    return int(total * 100) / 100
+    """Sum of quantity x unit price over the line items, in dollars, exact to the cent."""
+    total = sum(
+        (Decimal(str(item.unit_price)) * item.quantity for item in invoice.items),
+        Decimal(0),
+    )
+    return float(total.quantize(CENT, rounding=ROUND_HALF_UP))
 
 
 def is_overdue(invoice: Invoice, today: date) -> bool:
