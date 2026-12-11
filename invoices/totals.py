@@ -9,7 +9,11 @@ CENT = Decimal("0.01")
 
 
 def invoice_total(invoice: Invoice) -> float:
-    """Sum of quantity x unit price over the line items, in dollars, exact to the cent."""
+    """Sum of quantity x unit price over the line items, in dollars.
+
+    The sum is computed exactly in Decimal and the *total* is quantized once,
+    half-up, to the cent; individual line amounts are not rounded.
+    """
     total = sum(
         (Decimal(str(item.unit_price)) * item.quantity for item in invoice.items),
         Decimal(0),
