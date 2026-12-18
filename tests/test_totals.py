@@ -25,3 +25,13 @@ def test_unpaid_invoice_past_its_due_date_is_overdue():
 def test_invoice_due_later_is_not_overdue():
     invoice = make_invoice([], due_on=date(2026, 12, 31))
     assert not is_overdue(invoice, today=date(2026, 12, 10))
+
+
+def test_paid_invoice_past_its_due_date_is_not_overdue():
+    invoice = make_invoice([], due_on=date(2026, 12, 1), paid=True)
+    assert not is_overdue(invoice, today=date(2026, 12, 10))
+
+
+def test_paid_invoice_due_today_is_not_overdue():
+    invoice = make_invoice([], due_on=date(2026, 12, 10), paid=True)
+    assert not is_overdue(invoice, today=date(2026, 12, 10))

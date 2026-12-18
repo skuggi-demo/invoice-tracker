@@ -12,5 +12,5 @@ def invoice_total(invoice: Invoice) -> float:
 
 
 def is_overdue(invoice: Invoice, today: date) -> bool:
-    """True when the due date has passed."""
-    return invoice.due_on < today
+    """True when the invoice is unpaid and its due date has passed."""
+    return not invoice.paid and invoice.due_on < today
