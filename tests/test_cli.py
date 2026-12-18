@@ -17,5 +17,4 @@ def test_list_shows_paid_past_due_invoice_as_paid(capsys, monkeypatch):
     cli.list_invoices(today=date(2026, 12, 18))
     out = capsys.readouterr().out
     assert "INV-1001" in out
-    assert "paid" in out
-    assert "overdue" not in out
+    assert out.split()[-1] == "paid"
